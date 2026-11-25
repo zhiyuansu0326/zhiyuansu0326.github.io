@@ -17,7 +17,7 @@
       <div class="experience-track"><span></span></div>
       <div class="experience-copy">
         <h3><a href="https://www.mitacs.ca/" target="_blank" rel="noopener">Mitacs</a> Globalink Research Internship</h3>
-        <p>Visiting Researcher at <a href="https://www.dal.ca/" target="_blank" rel="noopener">Dalhousie University</a> · Advisor: <a href="https://web.cs.dal.ca/~gaw/" target="_blank" rel="noopener">Prof. Ga Wu</a></p>
+        <p>Visiting Researcher · Advisor: <a href="https://web.cs.dal.ca/~gaw/" target="_blank" rel="noopener">Prof. Ga Wu</a></p>
         <p class="experience-detail">Halifax, NS, Canada</p>
       </div>
       <div class="experience-logo"><img src="{{ "/assets/img/mitacs_logo_1.png" | relative_url }}" alt="Mitacs logo"></div>
