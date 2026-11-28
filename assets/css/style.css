@@ -385,6 +385,25 @@ p {
   line-height: 1.58;
 }
 
+.internship-note {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-inline-start: 2px solid var(--duke);
+  background: rgba(var(--duke-rgb), 0.045);
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.internship-note strong {
+  color: var(--duke);
+  font-weight: 600;
+}
+
+.internship-note a {
+  overflow-wrap: anywhere;
+}
+
 .research-topics {
   display: flex;
   flex-wrap: wrap;

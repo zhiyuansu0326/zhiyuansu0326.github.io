@@ -7,3 +7,7 @@ main:
 
   - title: "Awards"
     url: /awards/
+
+  - title: "CV"
+    url: /assets/zhiyuan-su-cv.pdf
+    new_tab: true

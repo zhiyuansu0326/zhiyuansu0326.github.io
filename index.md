@@ -9,6 +9,7 @@ I am a Ph.D. student in Electrical and Computer Engineering at [Duke University]
 
   </div>
 
+  <p class="internship-note"><strong>I’m actively seeking a Summer 2027 internship</strong> in LLM post-training, generative models, reinforcement learning, or agentic AI. If you’re interested in working with me, please reach out at <a href="mailto:zhiyuan.j.su@duke.edu">zhiyuan.j.su@duke.edu</a>.</p>
 </section>
 
 {% include_relative _includes/selected-publications.md %}
