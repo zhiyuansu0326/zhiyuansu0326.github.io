@@ -8,7 +8,7 @@
   </div>
 
   <ol class="news-list">
-    <li class="is-latest"><time datetime="2026-12">2026.12</time><small>Paper</small><span>Our paper “Learning Acyclic Supports for Efficient Multi-Commodity Flow” was accepted at <strong>AAAI 2027</strong>.</span></li>
+    <li class="is-latest"><time datetime="2026-12">2026.12</time><small>Paper</small><span>PSOF is accepted by <strong>AAAI 2027</strong>. Congratulations to Zishang!</span></li>
     <li><time datetime="2026-09">2026.09</time><small>Paper</small><span>CDPG is accepted by <strong>NeurIPS 2026</strong>. Congratulations to Zishang!</span></li>
     <li><time datetime="2026-05">2026.05</time><small>Paper</small><span>CRAMER is accepted by <strong>ICML 2026</strong>. Many thanks to Prof. Ga Wu, Naihe and Luther!</span></li>
     <li><time datetime="2025-11">2025.11</time><small>Paper</small><span>IMPACTNet is accepted by <strong>KDD 2026</strong> Research Track. Congratulations to Yuhan!</span></li>
