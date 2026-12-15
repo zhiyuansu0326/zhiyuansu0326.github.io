@@ -1034,28 +1034,6 @@ p {
   padding-top: 22px;
 }
 
-.award-year {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  margin: 22px 0 6px;
-}
-
-.award-year:first-child {
-  margin-top: 0;
-}
-
-.award-year span {
-  color: var(--duke);
-  font: 600 12px/1 var(--mono);
-}
-
-.award-year div {
-  height: 1px;
-  background: var(--ink);
-}
-
 .award-list {
   margin: 0;
   padding: 0;
@@ -1065,10 +1043,12 @@ p {
 .award-item {
   position: relative;
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 58px;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 16px;
+  align-items: baseline;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
+  color: var(--muted);
   transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -1095,30 +1075,14 @@ p {
 }
 
 .award-item time {
-  padding-top: 5px;
   color: var(--muted);
-  font: 400 12px/1.2 var(--mono);
-}
-
-.award-item h2 {
-  margin: 0;
-  font: 600 17px/1.28 var(--display);
-  letter-spacing: -0.012em;
-}
-
-.award-item p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.award-mark {
-  align-self: stretch;
-  padding: 5px 14px 0 10px;
-  border-left: 1px solid var(--line);
-  color: var(--signal);
-  font: 600 12px/1 var(--mono);
+  font: italic 400 13px/1.2 var(--mono);
   text-align: right;
+}
+
+.award-item strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .site-footer {
@@ -1604,12 +1568,7 @@ p {
   }
 
   .award-item {
-    grid-template-columns: 66px minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .award-mark {
-    display: none;
+    column-gap: 10px;
   }
 
   .site-footer {
