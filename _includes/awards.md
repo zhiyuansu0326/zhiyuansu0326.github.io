@@ -1,9 +1,9 @@
-<header class="page-intro awards-intro" data-reveal>
+<header class="page-intro awards-intro">
   <h1>Awards</h1>
-  <span class="section-ornament" aria-hidden="true"></span>
+  <img class="furin" src="{{ '/assets/img/postcard/furin.webp' | relative_url }}" width="1024" height="1536" alt="">
 </header>
 
-<section class="award-archive" data-reveal>
+<section class="award-archive">
   <ul class="award-list" role="list">
     <li class="award-item"><span><strong>AAAI 2027 Student Scholarship</strong></span><time datetime="2026">2026</time></li>
     <li class="award-item"><span><strong>NeurIPS 2026 Financial Assistance Award</strong></span><time datetime="2026">2026</time></li>

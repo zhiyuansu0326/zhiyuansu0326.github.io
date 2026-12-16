@@ -1,11 +1,5 @@
-<section class="editorial-section service-section" data-reveal>
-  <div class="section-heading">
-    <div>
-      <span class="section-marker" aria-hidden="true"></span>
-      <h2>Academic Service</h2>
-    </div>
-    <span class="section-ornament" aria-hidden="true"></span>
-  </div>
+<section class="editorial-section service-section">
+  <h2>Academic Service</h2>
 
   <div class="service-row">
     <span class="service-label">Reviewer</span>

@@ -1,11 +1,5 @@
-<section class="editorial-section selected-work" data-reveal>
-  <div class="section-heading">
-    <div>
-      <span class="section-marker" aria-hidden="true"></span>
-      <h2>Selected Research</h2>
-    </div>
-    <span class="section-ornament" aria-hidden="true"></span>
-  </div>
+<section class="editorial-section selected-work">
+  <h2>Selected Research</h2>
 
   <div class="selected-paper-list">
     {% assign selected_count = 0 %}
@@ -15,7 +9,6 @@
     {% if selected_count < 3 %}
     {% assign selected_count = selected_count | plus: 1 %}
     <article class="selected-paper">
-      <div class="selected-paper-index">0{{ selected_count }}</div>
       <div class="selected-paper-meta">
         <span class="venue-chip">{{ paper.conference_short }}</span>
         <span>{{ paper.conference | split: ',' | last | remove: '.' | strip }}</span>
@@ -31,5 +24,5 @@
     {% endfor %}
   </div>
 
-  <a class="section-cta" href="{{ "/publications/" | relative_url }}">View complete publication record <span aria-hidden="true">→</span></a>
+  <a class="section-cta" href="{{ "/publications/" | relative_url }}">All publications <span aria-hidden="true">→</span></a>
 </section>

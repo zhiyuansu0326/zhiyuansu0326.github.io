@@ -1,0 +1,25 @@
+<header class="postcard">
+  <div class="skyline" aria-hidden="true">
+    <img class="campus" src="{{ '/assets/img/postcard/chapel.webp' | relative_url }}" width="2172" height="724" fetchpriority="high" alt="">
+    <img class="furin" src="{{ '/assets/img/postcard/furin.webp' | relative_url }}" width="1024" height="1536" alt="">
+  </div>
+  <div class="profile wrapper">
+    <div class="portrait">
+      <img src="{{ site.avatar | relative_url }}" width="560" height="560" alt="Portrait of {{ site.title }}">
+    </div>
+    <div class="identity">
+      <h1>{{ site.title }}</h1>
+      <p>{{ site.position }} · ECE <a class="affiliation" href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation }}</a></p>
+      <a class="profile-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </div>
+    <div class="socials" role="group" aria-label="Profile links">
+      {% if site.google_scholar %}<a href="{{ site.google_scholar }}" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M1 9 12 3.5 23 9l-11 5.5L1 9Zm4.5 2.3v6a10 10 0 0 0 13 0v-6M23 9v8"/></svg>Scholar</a>{% endif %}
+      {% if site.github_link %}<a class="github" href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if site.linkedin %}<a class="linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if site.twitter %}<a class="twitter" href="{{ site.twitter }}" target="_blank" rel="noopener">X</a>{% endif %}
+      {% if site.xiaohongshu_qr %}<button class="social-qr-trigger rednote" type="button" data-qr-src="{{ site.xiaohongshu_qr | relative_url }}" data-qr-title="rednote" aria-haspopup="dialog"><span aria-hidden="true"></span>rednote</button>{% endif %}
+      {% if site.wechat_qr %}<button class="social-qr-trigger wechat" type="button" data-qr-src="{{ site.wechat_qr | relative_url }}" data-qr-title="WeChat" aria-haspopup="dialog">WeChat</button>{% endif %}
+    </div>
+  </div>
+</header>

@@ -1,23 +1,16 @@
 <nav class="topnav" aria-label="Primary navigation">
-  <div class="nav-shell">
-    <a class="site-brand" href="{{ "/" | relative_url }}" aria-label="{{ site.title }} — Home">
-      <span class="site-monogram" aria-hidden="true">ZJS</span>
-      <span class="site-brand-copy">
-        <strong>{{ site.title }}</strong>
-      </span>
-    </a>
-
+  <div class="nav-shell wrapper">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Home">ZJS</a>
+    {% assign cv = site.data.navigation.main | where: "title", "CV" | first %}
+    <a class="mobile-cv" href="{{ cv.url | relative_url }}" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="myLinks" aria-expanded="false">
+      <span></span><span></span>
+    </button>
     <div id="myLinks" class="nav-links">
       {% include navigation.md %}
     </div>
-
     <a class="nav-affiliation" href="{{ site.affiliation_link }}" target="_blank" rel="noopener" aria-label="{{ site.affiliation }}">
       <img src="{{ site.nav_logo | default: site.affiliation_logo | relative_url }}" alt="{{ site.affiliation }} logo">
     </a>
-
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="myLinks" aria-expanded="false">
-      <span class="nav-toggle-line"></span>
-      <span class="nav-toggle-line"></span>
-    </button>
   </div>
 </nav>

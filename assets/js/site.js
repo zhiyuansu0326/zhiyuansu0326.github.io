@@ -25,6 +25,14 @@
       if (event.target.closest("a")) setNavigation(false);
     });
 
+    document.addEventListener("click", function (event) {
+      if (!navBar.contains(event.target)) setNavigation(false);
+    });
+
+    navBar.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !navBar.contains(event.relatedTarget)) setNavigation(false);
+    });
+
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         setNavigation(false);
@@ -33,16 +41,12 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 800) setNavigation(false);
+      if (window.innerWidth > 820) setNavigation(false);
     });
   }
 
   function syncScrollState() {
     var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-    var progress = scrollRange > 0 ? Math.min(100, Math.max(0, scrollTop / scrollRange * 100)) : 0;
-
-    root.style.setProperty("--page-progress", progress + "%");
     if (navBar) navBar.classList.toggle("is-scrolled", scrollTop > 18);
     if (backToTop) backToTop.classList.toggle("is-visible", scrollTop > 420);
   }
@@ -54,21 +58,6 @@
     backToTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
-  }
-
-  var revealItems = document.querySelectorAll("[data-reveal]");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealItems.forEach(function (item) { item.classList.add("is-visible"); });
-  } else {
-    var revealObserver = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -7%", threshold: 0.07 });
-
-    revealItems.forEach(function (item) { revealObserver.observe(item); });
   }
 
   var qrModal = document.getElementById("qr-modal");
