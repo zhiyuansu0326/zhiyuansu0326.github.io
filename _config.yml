@@ -14,7 +14,7 @@ email: zhiyuan.j.su@duke.edu
 keywords: zhiyuan su, su zhiyuan, zhiyuansu, suzhiyuan, julian su, su julian, zhiyuan su duke university, zhiyuan su duke, zhiyuan julian su
 canonical: https://zhiyuansu0326.github.io
 url: https://zhiyuansu0326.github.io
-description: Zhiyuan Su is a Ph.D. student at Duke University. His research lies in reinforcement learning, sequential decision-making, online learning, and generative AI.
+description: Zhiyuan Julian Su is a Ph.D. student in Electrical and Computer Engineering at Duke University, working on reinforcement learning, LLM post-training, generative AI, and decision intelligence.
 
 # Links
 link_type: icon #text/icon
@@ -27,6 +27,7 @@ wechat_qr: /assets/img/wechat-qr.jpg
 
 # Images
 avatar: /assets/img/zhiyuansu.jpg
+share_image: /assets/img/share-card.jpg
 
 # The following files will be removed from the generated website.
 exclude:
