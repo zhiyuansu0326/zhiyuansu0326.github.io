@@ -177,7 +177,7 @@ p {
 
 .profile-sidebar {
   position: sticky;
-  top: calc(var(--nav-height) + 20px);
+  top: calc(var(--nav-height) + 24px);
   align-self: start;
 }
 
@@ -943,11 +943,9 @@ p {
   font: 600 12px/1.2 var(--mono);
 }
 
-.service-item abbr {
+.service-item strong {
   color: var(--ink);
   font-weight: 600;
-  text-decoration: none;
-  cursor: help;
 }
 
 .service-sep {
