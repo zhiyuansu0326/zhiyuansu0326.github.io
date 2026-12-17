@@ -1,16 +1,11 @@
-<section class="editorial-section service-section" data-reveal>
-  <div class="section-heading">
-    <div>
-      <span class="section-marker" aria-hidden="true"></span>
-      <h2>Academic Service</h2>
-    </div>
-    <span class="section-ornament" aria-hidden="true"></span>
+<section class="section" aria-labelledby="service-heading">
+  <header class="section-head"><span class="section-no" aria-hidden="true">05</span><h2 id="service-heading">Academic Service</h2></header>
+  <div class="section-body">
+    <p class="list-caption">Conference Reviewer</p>
+    <ol class="dated-list" role="list">
+      <li><time datetime="2027">2027</time><span>AAAI · ICLR · TheWebConf</span></li>
+      <li><time datetime="2026">2026</time><span>TheWebConf</span></li>
+      <li><time datetime="2025">2025</time><span>KDD</span></li>
+    </ol>
   </div>
-
-  <p class="service-role">Conference Reviewer</p>
-  <ul class="service-list" role="list">
-    <li class="service-item"><time datetime="2027">2027</time><span><strong>AAAI</strong><span class="service-sep" aria-hidden="true"> · </span><strong>ICLR</strong><span class="service-sep" aria-hidden="true"> · </span><strong>TheWebConf</strong></span></li>
-    <li class="service-item"><time datetime="2026">2026</time><span><strong>TheWebConf</strong></span></li>
-    <li class="service-item"><time datetime="2025">2025</time><span><strong>KDD</strong></span></li>
-  </ul>
 </section>

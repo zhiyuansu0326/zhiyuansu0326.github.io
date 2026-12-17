@@ -3,23 +3,16 @@
   <head>
     {% include site-head.html %}
   </head>
-  <body class="homepage editorial-site">
+  <body class="homepage">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="page-progress" aria-hidden="true"><span></span></div>
-
     {% include site-nav.html %}
+
+    <main id="main-content" class="page">
+      {{ content }}
+    </main>
+
+    {% include site-footer.html %}
     {% include back-to-top.html %}
     {% include qr-modal.html %}
-
-    <div class="wrapper">
-      {% include profile-sidebar.html %}
-      <main id="main-content" class="site-content">
-        {{ content }}
-      </main>
-    </div>
-
-    <footer class="site-footer">
-      <span>© {{ 'now' | date: "%Y" }} {{ site.title }}</span>
-    </footer>
   </body>
 </html>

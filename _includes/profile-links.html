@@ -1,0 +1,10 @@
+<ul class="profile-links" role="list" aria-label="Profile links">
+  <li><a href="mailto:{{ site.email }}">Email</a></li>
+  <li><a href="{{ "/assets/zhiyuan-su-cv.pdf" | relative_url }}" target="_blank" rel="noopener">CV</a></li>
+  {% if site.google_scholar %}<li><a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a></li>{% endif %}
+  {% if site.github_link %}<li><a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+  {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+  {% if site.twitter %}<li><a href="{{ site.twitter }}" target="_blank" rel="noopener">X</a></li>{% endif %}
+  {% if site.xiaohongshu_qr %}<li><button class="social-qr-trigger" type="button" data-qr-src="{{ site.xiaohongshu_qr | relative_url }}" data-qr-title="rednote">rednote</button></li>{% endif %}
+  {% if site.wechat_qr %}<li><button class="social-qr-trigger" type="button" data-qr-src="{{ site.wechat_qr | relative_url }}" data-qr-title="WeChat">WeChat</button></li>{% endif %}
+</ul>
