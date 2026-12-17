@@ -17,7 +17,7 @@
   <ol class="bibliography">
     {% for paper in peer_reviewed %}
     <li class="publication-card">
-      <span class="publication-index">0{{ forloop.index }}</span>
+      <span class="publication-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
       <div class="publication-meta"><span class="venue-chip{% if paper.category == 'workshop' %} workshop-chip{% endif %}">{{ paper.conference_short }}</span><span>{{ paper.conference | split: ',' | last | remove: '.' | strip }}</span></div>
       <div class="publication-body">
         <h3{% if paper.title_wrap == 'normal' %} class="natural-wrap"{% endif %}>{% if paper.pdf %}<a href="{{ paper.pdf }}" target="_blank" rel="noopener">{{ paper.title }}</a>{% else %}<span>{{ paper.title }}</span>{% endif %}</h3>
@@ -43,7 +43,7 @@
   <ol class="bibliography">
     {% for paper in preprints %}
     <li class="publication-card">
-      <span class="publication-index">0{{ forloop.index }}</span>
+      <span class="publication-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
       <div class="publication-meta"><span class="venue-chip preprint-chip">Preprint</span><span>{{ paper.conference }}</span></div>
       <div class="publication-body">
         <h3{% if paper.title_wrap == 'normal' %} class="natural-wrap"{% endif %}>{% if paper.pdf %}<a href="{{ paper.pdf }}" target="_blank" rel="noopener">{{ paper.title }}</a>{% else %}<span>{{ paper.title }}</span>{% endif %}</h3>
