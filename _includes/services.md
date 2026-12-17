@@ -7,8 +7,10 @@
     <span class="section-ornament" aria-hidden="true"></span>
   </div>
 
-  <div class="service-row">
-    <span class="service-label">Reviewer</span>
-    <div class="service-venues"><span>ICLR ’27</span><span>AAAI ’27</span><span>KDD ’25</span><span>TheWebConf ’26</span><span>TheWebConf ’27</span></div>
-  </div>
+  <p class="service-role">Conference Reviewer</p>
+  <ul class="service-list" role="list">
+    <li class="service-item"><time datetime="2027">2027</time><span><abbr title="AAAI Conference on Artificial Intelligence">AAAI</abbr><span class="service-sep" aria-hidden="true"> · </span><abbr title="International Conference on Learning Representations">ICLR</abbr><span class="service-sep" aria-hidden="true"> · </span><abbr title="The ACM Web Conference">TheWebConf</abbr></span></li>
+    <li class="service-item"><time datetime="2026">2026</time><span><abbr title="The ACM Web Conference">TheWebConf</abbr></span></li>
+    <li class="service-item"><time datetime="2025">2025</time><span><abbr title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining">KDD</abbr></span></li>
+  </ul>
 </section>

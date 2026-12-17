@@ -15,19 +15,20 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:description" content="{{ site.description | escape }}">
-<meta property="og:image" content="{{ site.avatar | absolute_url }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ site.share_image | default: site.avatar | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.title | escape }}, {{ site.position | escape }} at {{ site.affiliation | escape }}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}">
 <meta name="twitter:description" content="{{ site.description | escape }}">
-<meta name="twitter:image" content="{{ site.avatar | absolute_url }}">
+<meta name="twitter:image" content="{{ site.share_image | default: site.avatar | absolute_url }}">
 
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" href="{{ "/assets/img/favicon.ico" | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
 <link rel="stylesheet" href="{{ "/assets/css/pub.css" | relative_url }}">
 <link rel="stylesheet" href="{{ "/assets/css/nav.css" | relative_url }}">
