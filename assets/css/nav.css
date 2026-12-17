@@ -87,6 +87,11 @@
   counter-increment: nav-item;
 }
 
+.nav-external {
+  margin-left: -3px;
+  font-weight: 500;
+}
+
 .nav-links a.normal[href$="/publications/"] {
   min-width: 120px;
 }

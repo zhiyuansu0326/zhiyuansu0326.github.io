@@ -15,7 +15,7 @@
     {% if selected_count < 3 %}
     {% assign selected_count = selected_count | plus: 1 %}
     <article class="selected-paper">
-      <div class="selected-paper-index">0{{ selected_count }}</div>
+      <div class="selected-paper-index">{% if selected_count < 10 %}0{% endif %}{{ selected_count }}</div>
       <div class="selected-paper-meta">
         <span class="venue-chip">{{ paper.conference_short }}</span>
         <span>{{ paper.conference | split: ',' | last | remove: '.' | strip }}</span>
