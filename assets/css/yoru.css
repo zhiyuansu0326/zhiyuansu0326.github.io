@@ -1006,9 +1006,25 @@ html.night .entry:focus-within .entry-thumb img {
   appearance: none;
 }
 
+.page-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 28px;
+}
+
 .page-note {
-  color: var(--muted);
-  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.page-note sup {
+  color: var(--ink);
+}
+
+.link-external {
+  margin-left: 4px;
+  letter-spacing: 0;
 }
 
 .inner-page .page-head + .sec {
