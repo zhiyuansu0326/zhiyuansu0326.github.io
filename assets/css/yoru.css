@@ -331,6 +331,28 @@ html[data-sky="night"] .sky-night {
   stroke: none;
 }
 
+/* Changing the sky: site.js crossfades a snapshot of the old page into
+   the new one (View Transitions), with CSS transitions held off so the
+   new page is drawn in its final colours. */
+html.sky-shifting *,
+html.sky-shifting *::before,
+html.sky-shifting *::after {
+  transition: none !important;
+}
+
+/* The scrollbar gutters show the page's canvas, which the snapshots don't
+   cover. Fade the canvas on the same curve so the edges keep pace. */
+html.sky-shifting {
+  transition: background-color var(--sky-fade, 1100ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--sky-fade, 1100ms);
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 /* Watercolor wash */
 
 .wash {

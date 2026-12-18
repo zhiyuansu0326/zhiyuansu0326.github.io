@@ -81,6 +81,27 @@
     }
   }
 
+  // Changing the sky repaints the whole page (and the light/dark switches
+  // repaint every line of text), which is too heavy to animate property by
+  // property. Instead the browser snapshots the page before and after and
+  // crossfades the two pictures, so every colour turns together and each
+  // frame is cheap. CSS transitions are held off meanwhile, so the "after"
+  // picture is final. Without View Transitions (or with reduced motion,
+  // or a hidden tab) the sky changes at once.
+  function changeSky(sky, duration) {
+    root.classList.add("sky-shifting");
+    var done = function () { root.classList.remove("sky-shifting"); };
+    if (document.startViewTransition && !reduceMotion && !document.hidden) {
+      root.style.setProperty("--sky-fade", duration + "ms");
+      document.startViewTransition(function () { applySky(sky); }).finished.then(done, done);
+    } else {
+      root.style.setProperty("--sky-fade", "0ms");
+      applySky(sky);
+      getComputedStyle(document.body).backgroundColor;
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(done); });
+    }
+  }
+
   applySky(root.getAttribute("data-sky") || storedSky() || skyForHour(new Date().getHours()));
 
   if (skyToggle) {
@@ -88,15 +109,16 @@
       var current = root.getAttribute("data-sky") || "day";
       var next = SKIES[(SKIES.indexOf(current) + 1) % SKIES.length];
       try { sessionStorage.setItem("sky", next); } catch (e) {}
-      applySky(next);
+      changeSky(next, 1100);
     });
   }
 
-  // If the page stays open across 17:00 or 20:00, let the sky turn with it.
+  // If the page stays open across 05:00, 08:00, 17:00 or 20:00, let the sky
+  // turn with it, slowly.
   window.setInterval(function () {
     if (storedSky()) return;
     var sky = skyForHour(new Date().getHours());
-    if (sky !== root.getAttribute("data-sky")) applySky(sky);
+    if (sky !== root.getAttribute("data-sky")) changeSky(sky, 3000);
   }, 60000);
 
   var pubTabs = document.querySelectorAll(".pub-tab");
