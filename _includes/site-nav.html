@@ -1,23 +1,12 @@
-<nav class="topnav" aria-label="Primary navigation">
-  <div class="nav-shell">
-    <a class="site-brand" href="{{ "/" | relative_url }}" aria-label="{{ site.title }} — Home">
-      <span class="site-monogram" aria-hidden="true">ZJS</span>
-      <span class="site-brand-copy">
-        <strong>{{ site.title }}</strong>
-      </span>
-    </a>
-
-    <div id="myLinks" class="nav-links">
-      {% include navigation.md %}
-    </div>
-
-    <a class="nav-affiliation" href="{{ site.affiliation_link }}" target="_blank" rel="noopener" aria-label="{{ site.affiliation }}">
-      <img src="{{ site.nav_logo | default: site.affiliation_logo | relative_url }}" alt="{{ site.affiliation }} logo">
-    </a>
-
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="myLinks" aria-expanded="false">
-      <span class="nav-toggle-line"></span>
-      <span class="nav-toggle-line"></span>
-    </button>
-  </div>
-</nav>
+<header class="site-header">
+  <a class="logo" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+  <nav class="nav" aria-label="Primary navigation">
+    {% include navigation.md %}
+  </nav>
+  <button class="yoru-toggle" type="button" aria-label="Change the sky">
+    <svg class="sky-dawn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5h18M7 19.5a5 5 0 0 1 10 0M12 3.5v5M9.6 5.9 12 3.5l2.4 2.4M4.6 13.3l1.5 1.2M19.4 13.3l-1.5 1.2"/></svg>
+    <svg class="sky-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+    <svg class="sky-dusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5h18M7 19.5a5 5 0 0 1 10 0M12 3.5v5M9.6 6.1 12 8.5l2.4-2.4M4.6 13.3l1.5 1.2M19.4 13.3l-1.5 1.2"/></svg>
+    <svg class="sky-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 5.3 13.2A7.5 7.5 0 0 1 15.5 3.2Z"/></svg>
+  </button>
+</header>

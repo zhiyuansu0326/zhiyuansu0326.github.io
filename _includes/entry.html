@@ -1,0 +1,9 @@
+<li class="entry">
+  <div class="entry-thumb"><img src="{{ include.logo | relative_url }}" alt="{{ include.logo_alt }}" loading="lazy"></div>
+  <div class="entry-main">
+    <h3 class="entry-title">{% if include.url %}<a href="{{ include.url }}" target="_blank" rel="noopener">{{ include.name }}</a>{% else %}{{ include.name }}{% endif %}</h3>
+    {% if include.sub %}<p class="entry-detail">{% if include.sub_url %}<a href="{{ include.sub_url }}" target="_blank" rel="noopener">{{ include.sub }}</a>{% else %}{{ include.sub }}{% endif %}</p>
+    {% endif %}<p class="entry-detail">{{ include.detail }}</p>
+    <p class="entry-date">{{ include.dates }}<span>{{ include.place }}</span></p>
+  </div>
+</li>

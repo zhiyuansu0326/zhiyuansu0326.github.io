@@ -2,73 +2,89 @@
   "use strict";
 
   var root = document.documentElement;
-  var body = document.body;
-  var nav = document.getElementById("myLinks");
-  var navBar = document.querySelector(".topnav");
-  var toggle = document.querySelector(".nav-toggle");
   var backToTop = document.getElementById("back-to-top");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function setNavigation(open) {
-    if (!nav || !toggle) return;
-    nav.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    body.classList.toggle("nav-open", open);
-  }
-
-  if (nav && toggle) {
-    toggle.addEventListener("click", function () {
-      setNavigation(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setNavigation(false);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setNavigation(false);
-        toggle.focus();
-      }
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 800) setNavigation(false);
-    });
-  }
-
   function syncScrollState() {
     var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-    var progress = scrollRange > 0 ? Math.min(100, Math.max(0, scrollTop / scrollRange * 100)) : 0;
-
-    root.style.setProperty("--page-progress", progress + "%");
-    if (navBar) navBar.classList.toggle("is-scrolled", scrollTop > 18);
     if (backToTop) backToTop.classList.toggle("is-visible", scrollTop > 420);
   }
 
   syncScrollState();
   window.addEventListener("scroll", syncScrollState, { passive: true });
 
+  // The sky follows the visitor's local time: dawn 5-8, day 8-17, dusk 17-20,
+  // night 20-5. The button steps through the four skies; a chosen sky is kept
+  // for the session. The inline script in site-head.html sets the first sky.
+  var SKIES = ["dawn", "day", "dusk", "night"];
+  var SKY_NAMES = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night" };
+  var skyToggle = document.querySelector(".yoru-toggle");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function skyForHour(hour) {
+    if (hour < 5) return "night";
+    if (hour < 8) return "dawn";
+    if (hour < 17) return "day";
+    if (hour < 20) return "dusk";
+    return "night";
+  }
+
+  function storedSky() {
+    try {
+      var sky = sessionStorage.getItem("sky");
+      return SKIES.indexOf(sky) !== -1 ? sky : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applySky(sky) {
+    SKIES.forEach(function (name) {
+      if (name !== "day") root.classList.toggle(name, name === sky);
+    });
+    root.setAttribute("data-sky", sky);
+    if (skyToggle) {
+      var next = SKIES[(SKIES.indexOf(sky) + 1) % SKIES.length];
+      var label = "Sky: " + SKY_NAMES[sky] + ". Change to " + SKY_NAMES[next];
+      skyToggle.setAttribute("aria-label", label);
+      skyToggle.title = label;
+    }
+    if (themeColor) {
+      themeColor.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#fbfaf7");
+    }
+  }
+
+  applySky(root.getAttribute("data-sky") || storedSky() || skyForHour(new Date().getHours()));
+
+  if (skyToggle) {
+    skyToggle.addEventListener("click", function () {
+      var current = root.getAttribute("data-sky") || "day";
+      var next = SKIES[(SKIES.indexOf(current) + 1) % SKIES.length];
+      try { sessionStorage.setItem("sky", next); } catch (e) {}
+      applySky(next);
+    });
+  }
+
+  // If the page stays open across 17:00 or 20:00, let the sky turn with it.
+  window.setInterval(function () {
+    if (storedSky()) return;
+    var sky = skyForHour(new Date().getHours());
+    if (sky !== root.getAttribute("data-sky")) applySky(sky);
+  }, 60000);
+
+  var pubFilter = document.getElementById("pub-filter");
+  if (pubFilter) {
+    pubFilter.addEventListener("change", function () {
+      document.querySelectorAll("[data-group]").forEach(function (group) {
+        group.hidden = pubFilter.value !== "all" && group.getAttribute("data-group") !== pubFilter.value;
+      });
+    });
+  }
+
   if (backToTop) {
     backToTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
-  }
-
-  var revealItems = document.querySelectorAll("[data-reveal]");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealItems.forEach(function (item) { item.classList.add("is-visible"); });
-  } else {
-    var revealObserver = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -7%", threshold: 0.07 });
-
-    revealItems.forEach(function (item) { revealObserver.observe(item); });
   }
 
   var qrModal = document.getElementById("qr-modal");
