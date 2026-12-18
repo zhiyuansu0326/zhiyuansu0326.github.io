@@ -13,6 +13,33 @@
   syncScrollState();
   window.addEventListener("scroll", syncScrollState, { passive: true });
 
+  // Fade-in: blocks rise into place one after another the first time they
+  // come into view. The head script turns this on (html.reveal); if this
+  // file never runs, it turns it off again so nothing stays hidden.
+  if (root.classList.contains("reveal")) {
+    root.classList.add("reveal-ready");
+    var revealer = new IntersectionObserver(function (entries) {
+      var step = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var block = entry.target;
+        block.style.transitionDelay = Math.min(step++, 4) * 110 + "ms";
+        block.classList.add("is-in");
+        revealer.unobserve(block);
+        block.addEventListener("transitionend", function clearDelay(event) {
+          if (event.propertyName !== "opacity") return;
+          block.style.transitionDelay = "";
+          block.removeEventListener("transitionend", clearDelay);
+        });
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(
+      ".hero-text, .print, #main-content > .page-head, #main-content > .sec, #main-content > .duo > div > .sec"
+    ).forEach(function (block) {
+      revealer.observe(block);
+    });
+  }
+
   // The sky follows the visitor's local time: dawn 5-8, day 8-17, dusk 17-20,
   // night 20-5. The button steps through the four skies; a chosen sky is kept
   // for the session. The inline script in site-head.html sets the first sky.
@@ -72,14 +99,18 @@
     if (sky !== root.getAttribute("data-sky")) applySky(sky);
   }, 60000);
 
-  var pubFilter = document.getElementById("pub-filter");
-  if (pubFilter) {
-    pubFilter.addEventListener("change", function () {
+  var pubTabs = document.querySelectorAll(".pub-tab");
+  pubTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var filter = tab.getAttribute("data-filter");
+      pubTabs.forEach(function (other) {
+        other.setAttribute("aria-pressed", other === tab ? "true" : "false");
+      });
       document.querySelectorAll("[data-group]").forEach(function (group) {
-        group.hidden = pubFilter.value !== "all" && group.getAttribute("data-group") !== pubFilter.value;
+        group.hidden = filter !== "all" && group.getAttribute("data-group") !== filter;
       });
     });
-  }
+  });
 
   // BibTeX: the button under each paper opens its entry; Copy puts the
   // entry on the clipboard.
