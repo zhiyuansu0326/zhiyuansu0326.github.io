@@ -89,8 +89,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 68px;
   /* Reserve the scrollbar's space on every page, so short pages (no
-     scrollbar) and long pages share exactly the same width. */
-  scrollbar-gutter: stable;
+     scrollbar) and long pages share exactly the same width. Reserving it
+     on both sides keeps the column centered on the window itself. */
+  scrollbar-gutter: stable both-edges;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -478,7 +479,7 @@ html.dusk .wash-stars circle:nth-child(4) {
 
 .print {
   position: relative;
-  justify-self: center;
+  justify-self: end;
   width: min(100%, 300px);
   padding: 11px 11px 40px;
   background: var(--print);
@@ -1117,6 +1118,7 @@ html.night .entry:focus-within .entry-thumb img {
   }
 
   .print {
+    justify-self: center;
     width: min(100%, 300px);
   }
 
