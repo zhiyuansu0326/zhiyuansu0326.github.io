@@ -664,25 +664,90 @@ html.night .print img {
   line-height: 1.7;
 }
 
-.pub-links {
+/* The block's last line shares a row with its links, which sit at the
+   bottom right and drop below on their own when the line runs long. */
+.pub-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
-  margin-top: 6px;
+  align-items: baseline;
+  gap: 2px 24px;
 }
 
-.pub-links a {
-  padding-bottom: 1px;
+.pub-foot > :first-child {
+  flex: 1 1 22em;
+  min-width: 0;
+}
+
+.pub-links {
+  display: flex;
+  flex: none;
+  gap: 4px 18px;
+  margin-left: auto;
+}
+
+.pub-links a,
+.bib-toggle {
+  padding: 0 0 1px;
+  border: 0;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 11px/1.4 var(--sans);
+  letter-spacing: 0.18em;
   text-decoration: none;
   text-transform: uppercase;
+  cursor: pointer;
 }
 
-.pub-links a:hover {
+.pub-links a:hover,
+.bib-toggle:hover,
+.bib-toggle[aria-expanded="true"] {
   border-bottom-color: var(--teal);
+  color: var(--ink);
+}
+
+.bibtex {
+  position: relative;
+  margin: 10px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+.bibtex[hidden] {
+  display: none;
+}
+
+.bibtex pre {
+  margin: 0;
+  padding: 12px 72px 12px 14px;
+  overflow-x: auto;
+  color: var(--ink-soft);
+  font: 12px/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  white-space: pre;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.bib-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bib-copy:hover {
+  border-color: var(--teal);
+  color: var(--ink);
 }
 
 /* News */

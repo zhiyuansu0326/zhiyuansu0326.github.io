@@ -4,12 +4,27 @@ main:
     authors: Zishang Chen<sup>*</sup>, <strong>Zhiyuan Julian Su</strong><sup>*</sup>, Pinyan Lu, Qi Qi
     conference_short: ICLR
     conference: International Conference on Learning Representations (ICLR), 2027.
+    bibtex: |-
+      @inproceedings{chen2027mera,
+        title     = {{MERA}: Matrix-Entropy Reranking Actor-Critic for Sequential Recommendation},
+        author    = {Chen, Zishang and Su, Zhiyuan Julian and Lu, Pinyan and Qi, Qi},
+        booktitle = {The Fifteenth International Conference on Learning Representations},
+        year      = {2027}
+      }
 
   - title: "Learning Acyclic Supports for Efficient Multi-Commodity Flow"
     authors: Zishang Chen, Yunan Li, <strong>Zhiyuan Julian Su</strong>, Qi Qi
     conference_short: AAAI
     conference: AAAI Conference on Artificial Intelligence (AAAI), 2027.
     selected: false
+    bibtex: |-
+      @inproceedings{chen2027learning,
+        title     = {Learning Acyclic Supports for Efficient Multi-Commodity Flow},
+        author    = {Chen, Zishang and Li, Yunan and Su, Zhiyuan Julian and Qi, Qi},
+        booktitle = {Proceedings of the {AAAI} Conference on Artificial Intelligence},
+        volume    = {41},
+        year      = {2027}
+      }
 
   - title: "Validation-Selected Post-Hoc Calibration of Joint Crash Risk in Multi-Asset Scenario Generators"
     authors: Yanhui Ren<sup>*</sup>, Ximan Sun<sup>*</sup>, <strong>Zhiyuan Julian Su</strong>
@@ -19,6 +34,14 @@ main:
     pdf: https://openreview.net/pdf?id=zZoFPFMF99
     category: workshop
     selected: false
+    bibtex: |-
+      @inproceedings{ren2026validation,
+        title     = {Validation-Selected Post-Hoc Calibration of Joint Crash Risk in Multi-Asset Scenario Generators},
+        author    = {Ren, Yanhui and Sun, Ximan and Su, Zhiyuan Julian},
+        booktitle = {Second Workshop on Machine Learning for Operations Research ({MLxOR}) at {NeurIPS} 2026},
+        year      = {2026},
+        url       = {https://openreview.net/forum?id=zZoFPFMF99}
+      }
 
   - title: "Differentiating Network Design Objectives for Balancing Cost and Distance"
     authors: Zishang Chen<sup>*</sup>, Longhe Lin<sup>*</sup>, <strong>Zhiyuan Julian Su</strong>, Qi Qi
@@ -26,30 +49,80 @@ main:
     conference: Annual Conference on Neural Information Processing Systems (NeurIPS), 2026.
     pdf: https://openreview.net/pdf?id=YuYZQCQoQp
     selected: false
+    bibtex: |-
+      @inproceedings{chen2026differentiating,
+        title     = {Differentiating Network Design Objectives for Balancing Cost and Distance},
+        author    = {Chen, Zishang and Lin, Longhe and Su, Zhiyuan Julian and Qi, Qi},
+        booktitle = {Advances in Neural Information Processing Systems},
+        volume    = {39},
+        year      = {2026},
+        url       = {https://openreview.net/forum?id=YuYZQCQoQp}
+      }
 
   - title: "CRAMER: Control via Request-Aware Masking for Editing Recommenders"
     authors: <strong>Zhiyuan Julian Su</strong>, Naihe Feng, Zhen Luther Qin, Ga Wu
     conference_short: ICML
     conference: International Conference on Machine Learning (ICML), 2026.
     pdf: https://openreview.net/pdf?id=bNL5b87dVr
-    
+    bibtex: |-
+      @inproceedings{su2026cramer,
+        title     = {{CRAMER}: Control via Request-Aware Masking for Editing Recommenders},
+        author    = {Su, Zhiyuan Julian and Feng, Naihe and Qin, Zhen Luther and Wu, Ga},
+        booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+        year      = {2026},
+        url       = {https://openreview.net/forum?id=bNL5b87dVr}
+      }
+
   - title: "IMPACTNet: Unifying Auto-bidding in End-to-End Merged Auctions"
     authors: Yuhan Wang<sup>*</sup>, Yuchao Ma<sup>*</sup>, Liang Zhang, Ziyuan Wang, <strong>Zhiyuan Su</strong>, Qi Qi, Yafei Wang, Xu Li, Yuyao Liu, Pengjie Wang, Jian Xu, Bo Zheng
     conference_short: KDD
     conference: ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2026.
     pdf: https://dl.acm.org/doi/epdf/10.1145/3770854.3780244
+    bibtex: |-
+      @inproceedings{wang2026impactnet,
+        title     = {{IMPACTNet}: Unifying Auto-bidding in End-to-End Merged Auctions},
+        author    = {Wang, Yuhan and Ma, Yuchao and Zhang, Liang and Wang, Ziyuan and Su, Zhiyuan and Qi, Qi and Wang, Yafei and Li, Xu and Liu, Yuyao and Wang, Pengjie and Xu, Jian and Zheng, Bo},
+        booktitle = {Proceedings of the 32nd {ACM} {SIGKDD} Conference on Knowledge Discovery and Data Mining V.1},
+        pages     = {1506--1517},
+        year      = {2026},
+        publisher = {ACM},
+        address   = {New York, NY, USA},
+        doi       = {10.1145/3770854.3780244}
+      }
 
   - title: "Revisiting Clustering of Neural Bandits: Selective Reinitialization for Mitigating Loss of Plasticity"
     authors: <strong>Zhiyuan Su</strong>, Sunhao Dai, Xiao Zhang
     conference_short: KDD
     conference: ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2025.
     pdf: https://dl.acm.org/doi/pdf/10.1145/3711896.3737105?casa_token=1vosq93SPEEAAAAA:uta-v-YwwAOp9vuzStJa0rCrOw-lRQwgRUvSCjPRot8uTxDVDmlqDaQqSC3zravoV1afxzJlCcZY
+    bibtex: |-
+      @inproceedings{su2025revisiting,
+        title     = {Revisiting Clustering of Neural Bandits: Selective Reinitialization for Mitigating Loss of Plasticity},
+        author    = {Su, Zhiyuan and Dai, Sunhao and Zhang, Xiao},
+        booktitle = {Proceedings of the 31st {ACM} {SIGKDD} Conference on Knowledge Discovery and Data Mining V.2},
+        pages     = {2690--2701},
+        year      = {2025},
+        publisher = {ACM},
+        address   = {New York, NY, USA},
+        doi       = {10.1145/3711896.3737105}
+      }
 
   - title: "A Context-Aware Framework for Integrating Ad Auctions and Recommendations"
     authors: Yuchao Ma, Weian Li, Yuejia Dou, <strong>Zhiyuan Su</strong>, Changyuan Yu, Qi Qi
     conference_short: TheWebConf
     conference: ACM on Web Conference (TheWebConf), 2025.
     pdf: https://dl.acm.org/doi/pdf/10.1145/3696410.3714779?casa_token=8lqAC8Liak8AAAAA:lbsi8gr5tQAQds4gSyTdM3a7Rl43lK1yXwjDzjOtcXOxydg_JQJfvJxQtUKGAPxbZNspu3OlGT5ZcQ
+    bibtex: |-
+      @inproceedings{ma2025context,
+        title     = {A Context-Aware Framework for Integrating Ad Auctions and Recommendations},
+        author    = {Ma, Yuchao and Li, Weian and Dou, Yuejia and Su, Zhiyuan and Yu, Changyuan and Qi, Qi},
+        booktitle = {Proceedings of the {ACM} on Web Conference 2025},
+        pages     = {1977--1991},
+        year      = {2025},
+        publisher = {ACM},
+        address   = {New York, NY, USA},
+        doi       = {10.1145/3696410.3714779}
+      }
 
   - title: "Concept Subspaces Compute Beyond the Logit Lens: A Weights-Only Test for Locating Representations Upstream of Readout"
     title_wrap: normal
@@ -57,21 +130,61 @@ main:
     conference_short: arXiv
     conference: arXiv:2609.39263, 2026.
     pdf: https://arxiv.org/pdf/2609.39263
+    bibtex: |-
+      @misc{yuan2026concept,
+        title         = {Concept Subspaces Compute Beyond the Logit Lens: A Weights-Only Test for Locating Representations Upstream of Readout},
+        author        = {Yuan, Aojie and Su, Zhiyuan Julian and Zhang, Haiyue and Su, Zijian},
+        year          = {2026},
+        eprint        = {2609.39263},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CL},
+        url           = {https://arxiv.org/abs/2609.39263}
+      }
 
   - title: "Hidden Error Awareness in Chain-of-Thought Reasoning: The Signal Is Diagnostic, Not Causal"
     authors: Aojie Yuan, <strong>Zhiyuan Julian Su</strong>, Haiyue Zhang, Yi Nian, Yue Zhao
     conference_short: arXiv
     conference: arXiv:2605.09502, 2026.
     pdf: https://arxiv.org/pdf/2605.09502
+    bibtex: |-
+      @misc{yuan2026hidden,
+        title         = {Hidden Error Awareness in Chain-of-Thought Reasoning: The Signal Is Diagnostic, Not Causal},
+        author        = {Yuan, Aojie and Su, Zhiyuan Julian and Zhang, Haiyue and Nian, Yi and Zhao, Yue},
+        year          = {2026},
+        eprint        = {2605.09502},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CL},
+        url           = {https://arxiv.org/abs/2605.09502}
+      }
 
   - title: "Beyond Language: Format-Agnostic Reasoning Subspaces in Large Language Models"
     authors: Aojie Yuan, <strong>Zhiyuan Su</strong>
     conference_short: arXiv
     conference: arXiv:2605.09496, 2026.
     pdf: https://arxiv.org/pdf/2605.09496
+    bibtex: |-
+      @misc{yuan2026beyond,
+        title         = {Beyond Language: Format-Agnostic Reasoning Subspaces in Large Language Models},
+        author        = {Yuan, Aojie and Su, Zhiyuan},
+        year          = {2026},
+        eprint        = {2605.09496},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CL},
+        url           = {https://arxiv.org/abs/2605.09496}
+      }
 
   - title: "AEGIS: No Tool Call Left Unchecked – A Pre-Execution Firewall and Audit Layer for AI Agents"
     authors: Aojie Yuan, <strong>Zhiyuan Su</strong>, Yue Zhao
     conference_short: arXiv
     conference: arXiv:2603.12621, 2026.
     pdf: https://arxiv.org/pdf/2603.12621
+    bibtex: |-
+      @misc{yuan2026aegis,
+        title         = {{AEGIS}: No Tool Call Left Unchecked -- A Pre-Execution Firewall and Audit Layer for {AI} Agents},
+        author        = {Yuan, Aojie and Su, Zhiyuan and Zhao, Yue},
+        year          = {2026},
+        eprint        = {2603.12621},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CR},
+        url           = {https://arxiv.org/abs/2603.12621}
+      }
