@@ -6,14 +6,11 @@
   <div class="wrap page-head-inner">
   <h1>Publications</h1>
   <div class="page-tools">
-    <label class="select">
-      <span class="sr-only">Show</span>
-      <select id="pub-filter">
-        <option value="all">All</option>
-        <option value="peer">Peer-reviewed</option>
-        <option value="preprint">Preprints</option>
-      </select>
-    </label>
+    <div class="pub-tabs" role="group" aria-label="Show publications">
+      <button class="pub-tab" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="pub-tab" type="button" data-filter="peer" aria-pressed="false">Peer-reviewed</button>
+      <button class="pub-tab" type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
+    </div>
     <div class="page-notes">
       <p class="page-note"><sup>*</sup> Equal contribution</p>
       <a class="view-more" href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar<span class="link-external" aria-hidden="true">↗</span></a>

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem("sky")}catch(e){}var h=new Date().getHours(),p=h<5?"night":h<8?"dawn":h<17?"day":h<20?"dusk":"night";if(/^(dawn|day|dusk|night)$/.test(s))p=s;d.setAttribute("data-sky",p);if(p!=="day")d.classList.add(p);})();</script>
+<script>(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem("sky")}catch(e){}var h=new Date().getHours(),p=h<5?"night":h<8?"dawn":h<17?"day":h<20?"dusk":"night";if(/^(dawn|day|dusk|night)$/.test(s))p=s;d.setAttribute("data-sky",p);if(p!=="day")d.classList.add(p);if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("reveal");setTimeout(function(){if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal")},2500)}})();</script>
 {% if page.title %}
 <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
 {% else %}
