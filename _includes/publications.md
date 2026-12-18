@@ -14,7 +14,10 @@
         <option value="preprint">Preprints</option>
       </select>
     </label>
-    <p class="page-note">* Equal contribution · <a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a></p>
+    <div class="page-notes">
+      <p class="page-note"><sup>*</sup> Equal contribution</p>
+      <a class="view-more" href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar<span class="link-external" aria-hidden="true">↗</span></a>
+    </div>
   </div>
   </div>
 </header>
