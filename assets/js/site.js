@@ -81,6 +81,63 @@
     });
   }
 
+  // BibTeX: the button under each paper opens its entry; Copy puts the
+  // entry on the clipboard.
+  document.querySelectorAll(".bib-toggle").forEach(function (toggle) {
+    var panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!panel) return;
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
+    });
+  });
+
+  function copyWithSelection(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  // Prefer the Clipboard API; if it is missing or refused, fall back to the
+  // older selection-based copy.
+  function copyText(text) {
+    var fallback = function () {
+      return copyWithSelection(text) ? Promise.resolve() : Promise.reject();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(fallback);
+    }
+    return fallback();
+  }
+
+  document.querySelectorAll(".bib-copy").forEach(function (button) {
+    var code = button.parentElement.querySelector("code");
+    var timer = null;
+    button.addEventListener("click", function () {
+      copyText(code.textContent).then(function () {
+        button.textContent = "Copied";
+      }, function () {
+        button.textContent = "Selected";
+        var range = document.createRange();
+        range.selectNodeContents(code);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+      clearTimeout(timer);
+      timer = setTimeout(function () { button.textContent = "Copy"; }, 1600);
+    });
+  });
+
   if (backToTop) {
     backToTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
