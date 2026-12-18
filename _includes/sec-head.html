@@ -1,0 +1,4 @@
+<div class="sec-head">
+  <h2 id="{{ include.id }}">{{ include.title }}{% if include.count %}<span class="sec-count">{{ include.count }}</span>{% endif %}</h2>
+  {% if include.more %}<a class="view-more" href="{{ include.more | relative_url }}">View more</a>{% endif %}
+</div>
