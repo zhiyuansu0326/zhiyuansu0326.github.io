@@ -215,7 +215,10 @@ sup {
   display: flex;
   align-items: center;
   height: 56px;
-  padding: 0 28px 0 40px;
+  /* The bar runs edge to edge; its contents sit on the content column.
+     The right side allows for the 10px between the sky button's edge and
+     its icon, so the icon itself lines up with the column. */
+  padding: 0 max(30px, calc((100% - var(--wrap)) / 2 - 10px)) 0 max(40px, calc((100% - var(--wrap)) / 2));
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   -webkit-backdrop-filter: blur(10px);
