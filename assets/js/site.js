@@ -1,0 +1,97 @@
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var backToTop = document.getElementById("back-to-top");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function syncScrollState() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (backToTop) backToTop.classList.toggle("is-visible", scrollTop > 420);
+  }
+
+  syncScrollState();
+  window.addEventListener("scroll", syncScrollState, { passive: true });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  var qrModal = document.getElementById("qr-modal");
+  var qrImage = document.getElementById("qr-modal-image");
+  var qrTitle = document.getElementById("qr-modal-title");
+  var qrClose = document.querySelector(".qr-modal-close");
+  var qrTriggers = document.querySelectorAll(".social-qr-trigger");
+  var activeQrTrigger = null;
+  var qrScrollPosition = 0;
+
+  function restoreQrScroll() {
+    var previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo({ top: qrScrollPosition, left: 0, behavior: "auto" });
+    if (previousScrollBehavior) {
+      root.style.scrollBehavior = previousScrollBehavior;
+    } else {
+      root.style.removeProperty("scroll-behavior");
+    }
+  }
+
+  function preventQrScroll(event) {
+    event.preventDefault();
+  }
+
+  function preventQrKeyScroll(event) {
+    var scrollKeys = ["ArrowDown", "ArrowUp", "End", "Home", "PageDown", "PageUp", " "];
+    var isInteractiveSpace = event.key === " " && event.target.closest && event.target.closest("a, button, input, select, textarea");
+    if (scrollKeys.indexOf(event.key) !== -1 && !isInteractiveSpace) event.preventDefault();
+  }
+
+  function lockQrScroll() {
+    document.addEventListener("wheel", preventQrScroll, { passive: false });
+    document.addEventListener("touchmove", preventQrScroll, { passive: false });
+    document.addEventListener("keydown", preventQrKeyScroll);
+  }
+
+  function unlockQrScroll() {
+    document.removeEventListener("wheel", preventQrScroll);
+    document.removeEventListener("touchmove", preventQrScroll);
+    document.removeEventListener("keydown", preventQrKeyScroll);
+  }
+
+  if (qrModal && qrImage && qrTitle && qrClose && qrTriggers.length) {
+    qrTriggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var title = trigger.getAttribute("data-qr-title") || "QR Code";
+        qrImage.src = trigger.getAttribute("data-qr-src");
+        qrImage.alt = title + " QR code";
+        qrTitle.textContent = title;
+        activeQrTrigger = trigger;
+        qrScrollPosition = window.scrollY || document.documentElement.scrollTop;
+        trigger.blur();
+        lockQrScroll();
+        qrModal.showModal();
+        qrClose.focus({ preventScroll: true });
+      });
+    });
+
+    qrClose.addEventListener("click", function () { qrModal.close(); });
+    qrModal.addEventListener("click", function (event) {
+      if (event.target === qrModal) qrModal.close();
+    });
+    qrModal.addEventListener("close", function () {
+      qrImage.removeAttribute("src");
+      qrImage.alt = "";
+      var triggerToRestore = activeQrTrigger;
+      activeQrTrigger = null;
+      // Let the native dialog finish restoring focus before releasing the page.
+      window.setTimeout(function () {
+        unlockQrScroll();
+        restoreQrScroll();
+        if (triggerToRestore) triggerToRestore.focus({ preventScroll: true });
+        syncScrollState();
+      }, 50);
+    });
+  }
+})();

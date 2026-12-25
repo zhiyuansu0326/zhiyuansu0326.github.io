@@ -1,0 +1,42 @@
+# Basic Information 
+title: Zhiyuan Julian Su
+lang: en-US
+position: Ph.D. Student
+affiliation: Duke University
+affiliation_link: https://www.duke.edu/
+affiliation_logo: /assets/img/duke.svg
+nav_logo: /assets/img/duke.svg
+nav_logo_link: https://www.duke.edu/
+nav_logo_alt: Duke University
+email: zhiyuan.j.su@duke.edu
+
+# Search Engine Optimization (SEO)
+keywords: zhiyuan su, su zhiyuan, zhiyuansu, suzhiyuan, julian su, su julian, zhiyuan su duke university, zhiyuan su duke, zhiyuan julian su
+canonical: https://zhiyuansu0326.github.io
+url: https://zhiyuansu0326.github.io
+description: Zhiyuan Julian Su is a Ph.D. student in Electrical and Computer Engineering at Duke University, working on reinforcement learning, LLM post-training, generative AI, and decision intelligence.
+
+# Links
+link_type: icon #text/icon
+google_scholar: https://scholar.google.com/citations?hl=en&user=ze43BoQAAAAJ&view_op=list_works
+github_link: https://github.com/zhiyuansu0326/
+linkedin: https://www.linkedin.com/in/zhiyuan-j-su/
+twitter: https://x.com/zhiyuanjsu/
+xiaohongshu_qr: /assets/img/xiaohongshu-qr.jpg
+wechat_qr: /assets/img/wechat-qr.jpg
+
+# Images
+avatar: /assets/img/zhiyuansu.jpg
+share_image: /assets/img/share-card.jpg
+
+# The following files will be removed from the generated website.
+exclude:
+  - build.sh
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - CNAME
+  - html_source_file
+  - assets/Illinois
+  - google_scholar_crawler

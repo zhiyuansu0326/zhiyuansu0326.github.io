@@ -1,0 +1,19 @@
+{%- assign paper = include.paper -%}
+{%- assign year = paper.conference | split: ',' | last | remove: '.' | strip -%}
+<li class="pub">
+  <p class="pub-venue">{% if paper.conference_short == 'arXiv' %}Preprint{% else %}{{ paper.conference_short }}{% endif %} {{ year }}{% if paper.category == 'workshop' %}<span class="pub-kind"> · Workshop</span>{% endif %}</p>
+  <h3 class="pub-title{% if paper.title_wrap == 'normal' %} natural-wrap{% endif %}">{% if paper.pdf %}<a href="{{ paper.pdf }}" target="_blank" rel="noopener">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+  <p class="pub-authors">{{ paper.authors }}</p>
+  {%- if include.full %}
+  <p class="pub-citation">{% if paper.conference_short == 'arXiv' %}{{ paper.conference | split: ',' | first }}{% else %}{{ paper.conference }}{% endif %}</p>
+  {%- if paper.pdf or paper.code or paper.page or paper.data or paper.bibtex %}
+  <p class="pub-links">
+    {% if paper.pdf %}<a href="{{ paper.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+    {% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}
+    {% if paper.page %}<a href="{{ paper.page }}" target="_blank" rel="noopener">Project</a>{% endif %}
+    {% if paper.data %}<a href="{{ paper.data }}" target="_blank" rel="noopener">Dataset</a>{% endif %}
+    {% if paper.bibtex %}<a href="{{ paper.bibtex }}" target="_blank" rel="noopener">BibTeX</a>{% endif %}
+  </p>
+  {%- endif %}
+  {%- endif %}
+</li>
