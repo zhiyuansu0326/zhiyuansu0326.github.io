@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    {% include site-head.html %}
+  </head>
+  <body class="homepage">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include site-nav.html %}
+
+    <main id="main-content">
+      {{ content }}
+    </main>
+
+    {% include site-footer.html %}
+    {% include back-to-top.html %}
+    {% include qr-modal.html %}
+  </body>
+</html>
