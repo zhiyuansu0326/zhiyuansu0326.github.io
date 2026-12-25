@@ -1,0 +1,161 @@
+.topnav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  box-sizing: border-box;
+  padding: 0 max(1.25rem, calc((100vw - var(--page-width)) / 2));
+  background: var(--brand);
+  box-shadow: 0 10px 30px rgba(var(--brand-rgb), 0.18);
+}
+
+.topnav .brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.topnav img {
+  display: block;
+  width: 88px;
+  height: auto;
+  margin: 0;
+}
+
+.topnav #myLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.topnav a.normal {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.topnav a.normal:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+}
+
+.topnav a.right {
+  margin-right: 0;
+}
+
+.topnav a.icon {
+  display: none;
+}
+
+@media print, screen and (max-width: 960px) {
+  .topnav {
+    padding: 0 1rem;
+  }
+
+  .topnav img {
+    width: 84px;
+  }
+
+  .topnav #myLinks {
+    position: absolute;
+    top: var(--nav-height);
+    right: 0;
+    left: 0;
+    display: grid;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    margin-left: 0;
+    border-bottom: 1px solid rgba(var(--brand-rgb), 0.18);
+    background: rgba(var(--brand-rgb), 0.97);
+    box-shadow: 0 18px 26px rgba(var(--brand-rgb), 0.18);
+    transition: max-height 0.3s ease;
+  }
+
+  .topnav #myLinks.open {
+    max-height: 260px;
+  }
+
+  .topnav a.normal {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    height: auto;
+    padding: 0.92rem 1rem;
+    border-radius: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+  }
+
+  .topnav a.normal:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .topnav a.icon {
+    position: relative;
+    display: inline-grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    color: white;
+    font-size: 0.95rem;
+  }
+
+  .topnav a.icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .topnav a.icon .icon-wrap {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+  }
+
+  .topnav a.icon .icon-bars,
+  .topnav a.icon .icon-xmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .topnav a.icon .icon-bars {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  .topnav a.icon .icon-xmark {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+
+  .topnav a.icon.active .icon-bars {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  .topnav a.icon.active .icon-xmark {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}

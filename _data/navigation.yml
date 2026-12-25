@@ -1,0 +1,14 @@
+main:
+
+  # - title: "Teaching"
+  #   url: teaching/
+  #   right: true 
+
+  - title: "Home"
+    url: ./
+
+  - title: "Publications"
+    url: publications/
+
+  - title: "Awards"
+    url: awards/
