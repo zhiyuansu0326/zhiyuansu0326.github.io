@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    {% include site-head.html %}
+  </head>
+  <body class="homepage">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include site-nav.html %}
+    {% include postcard.html %}
+    <main id="main-content" class="wrapper">
+      {{ content }}
+    </main>
+    <footer class="site-footer wrapper">
+      <span>© {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+      <span>Durham, NC, USA</span>
+    </footer>
+    {% include back-to-top.html %}
+    {% include qr-modal.html %}
+  </body>
+</html>

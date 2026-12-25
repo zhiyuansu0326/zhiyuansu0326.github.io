@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    {% include site-head.html %}
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include site-nav.html %}
+    <main id="main-content" class="wrapper inner-content{% if page.url == '/awards/' %} awards-content{% endif %}">
+      {{ content }}
+    </main>
+    <footer class="site-footer wrapper">
+      <span>© {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+      <a href="{{ '/' | relative_url }}">Return home</a>
+    </footer>
+    {% include back-to-top.html %}
+  </body>
+</html>
