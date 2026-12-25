@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    {% include site-head.html %}
+  </head>
+  <body class="inner-page editorial-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-progress" aria-hidden="true"><span></span></div>
+
+    {% include site-nav.html %}
+    {% include back-to-top.html %}
+    {% include qr-modal.html %}
+
+    <div class="wrapper">
+      {% include profile-sidebar.html %}
+      <main id="main-content" class="site-content inner-content">
+        {{ content }}
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>© {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+      <a href="{{ "/" | relative_url }}">Return home</a>
+    </footer>
+  </body>
+</html>

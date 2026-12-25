@@ -1,0 +1,205 @@
+.publication-group {
+  padding: 24px 0 6px;
+}
+
+.publication-group + .publication-group {
+  padding-top: 28px;
+}
+
+.publication-group-heading {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.publication-group-heading h2 {
+  margin: 0;
+  font: 600 25px/1 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.publication-group-heading small {
+  color: var(--muted);
+  font: 500 12px/1 var(--mono);
+}
+
+.bibliography {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.publication-card {
+  display: grid;
+  grid-template-columns: 40px 118px minmax(0, 1fr);
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.publication-card:hover {
+  background: var(--surface);
+  box-shadow: -10px 0 0 var(--surface), 10px 0 0 var(--surface);
+}
+
+.publication-meta {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  color: var(--muted);
+  font: 500 12px/1.45 var(--mono);
+}
+
+.publication-meta .venue-chip {
+  font-size: 12px;
+  text-transform: none;
+}
+
+.publication-meta .preprint-chip {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.publication-meta .workshop-chip {
+  border-color: #b9cfde;
+  background: #e8f1f7;
+  color: #3c647e;
+}
+
+.publication-body h3 {
+  max-width: 750px;
+  margin: 0;
+  font: 600 16px/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.publication-body h3.natural-wrap {
+  text-wrap: wrap;
+}
+
+.publication-body h3 a,
+.publication-body h3 span {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.publication-body h3 a:hover {
+  color: var(--duke);
+}
+
+.publication-authors {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.publication-authors strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.publication-venue {
+  margin: 3px 0 0;
+  color: var(--muted-light);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.publication-links a {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  color: var(--duke);
+  font: 600 12px/1 var(--mono);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.publication-links a + a {
+  border-left: 0;
+}
+
+.publication-links a:hover {
+  border-color: var(--duke);
+  background: var(--duke);
+  color: #fff;
+}
+
+.preprint-group .bibliography {
+  border-top-color: var(--line-strong);
+}
+
+@media (max-width: 600px) {
+  .publication-group {
+    padding-top: 20px;
+  }
+
+  .publication-group + .publication-group {
+    padding-top: 26px;
+  }
+
+  .publication-group-heading {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 6px 8px;
+  }
+
+  .publication-group-heading h2 {
+    font-size: 22px;
+  }
+
+  .publication-group-heading small {
+    grid-column: 2;
+  }
+
+  .publication-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 6px;
+    padding: 11px 0;
+  }
+
+  .publication-index {
+    grid-row: 1 / span 2;
+  }
+
+  .publication-meta {
+    display: flex;
+    grid-column: 2;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .publication-body {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .publication-body h3 {
+    font-size: 14.5px;
+  }
+
+  .publication-authors {
+    font-size: 12px;
+  }
+
+  .publication-venue {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,70 @@
+main:
+
+  - title: "Learning Acyclic Supports for Efficient Multi-Commodity Flow"
+    authors: Zishang Chen, Yunan Li, <strong>Zhiyuan Julian Su</strong>, Qi Qi
+    conference_short: AAAI
+    conference: AAAI Conference on Artificial Intelligence (AAAI), 2027.
+    selected: false
+
+  - title: "Validation-Selected Post-Hoc Calibration of Joint Crash Risk in Multi-Asset Scenario Generators"
+    authors: Yanhui Ren<sup>*</sup>, Ximan Sun<sup>*</sup>, <strong>Zhiyuan Julian Su</strong>
+    conference_short: MLxOR
+    conference: Second Workshop on Machine Learning for Operations Research (MLxOR) at NeurIPS, 2026.
+    pdf: https://openreview.net/pdf?id=zZoFPFMF99
+    category: workshop
+    selected: false
+
+  - title: "Differentiating Network Design Objectives for Balancing Cost and Distance"
+    authors: Zishang Chen<sup>*</sup>, Longhe Lin<sup>*</sup>, <strong>Zhiyuan Julian Su</strong>, Qi Qi
+    conference_short: NeurIPS
+    conference: Annual Conference on Neural Information Processing Systems (NeurIPS), 2026.
+    pdf: https://openreview.net/pdf?id=YuYZQCQoQp
+
+  - title: "CRAMER: Control via Request-Aware Masking for Editing Recommenders"
+    authors: <strong>Zhiyuan Julian Su</strong>, Naihe Feng, Zhen Luther Qin, Ga Wu
+    conference_short: ICML
+    conference: International Conference on Machine Learning (ICML), 2026.
+    pdf: https://openreview.net/pdf?id=bNL5b87dVr
+    
+  - title: "IMPACTNet: Unifying Auto-bidding in End-to-End Merged Auctions"
+    authors: Yuhan Wang<sup>*</sup>, Yuchao Ma<sup>*</sup>, Liang Zhang, Ziyuan Wang, <strong>Zhiyuan Su</strong>, Qi Qi, Yafei Wang, Xu Li, Yuyao Liu, Pengjie Wang, Jian Xu, Bo Zheng
+    conference_short: KDD
+    conference: ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2026.
+    pdf: https://dl.acm.org/doi/epdf/10.1145/3770854.3780244
+
+  - title: "Revisiting Clustering of Neural Bandits: Selective Reinitialization for Mitigating Loss of Plasticity"
+    authors: <strong>Zhiyuan Su</strong>, Sunhao Dai, Xiao Zhang
+    conference_short: KDD
+    conference: ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2025.
+    pdf: https://dl.acm.org/doi/pdf/10.1145/3711896.3737105?casa_token=1vosq93SPEEAAAAA:uta-v-YwwAOp9vuzStJa0rCrOw-lRQwgRUvSCjPRot8uTxDVDmlqDaQqSC3zravoV1afxzJlCcZY
+
+  - title: "A Context-Aware Framework for Integrating Ad Auctions and Recommendations"
+    authors: Yuchao Ma, Weian Li, Yuejia Dou, <strong>Zhiyuan Su</strong>, Changyuan Yu, Qi Qi
+    conference_short: TheWebConf
+    conference: ACM on Web Conference (TheWebConf), 2025.
+    pdf: https://dl.acm.org/doi/pdf/10.1145/3696410.3714779?casa_token=8lqAC8Liak8AAAAA:lbsi8gr5tQAQds4gSyTdM3a7Rl43lK1yXwjDzjOtcXOxydg_JQJfvJxQtUKGAPxbZNspu3OlGT5ZcQ
+
+  - title: "Concept Subspaces Compute Beyond the Logit Lens: A Weights-Only Test for Locating Representations Upstream of Readout"
+    title_wrap: normal
+    authors: Aojie Yuan, <strong>Zhiyuan Julian Su</strong>, Haiyue Zhang, Zijian Su
+    conference_short: arXiv
+    conference: arXiv:2609.39263, 2026.
+    pdf: https://arxiv.org/pdf/2609.39263
+
+  - title: "Hidden Error Awareness in Chain-of-Thought Reasoning: The Signal Is Diagnostic, Not Causal"
+    authors: Aojie Yuan, <strong>Zhiyuan Julian Su</strong>, Haiyue Zhang, Yi Nian, Yue Zhao
+    conference_short: arXiv
+    conference: arXiv:2605.09502, 2026.
+    pdf: https://arxiv.org/pdf/2605.09502
+
+  - title: "Beyond Language: Format-Agnostic Reasoning Subspaces in Large Language Models"
+    authors: Aojie Yuan, <strong>Zhiyuan Su</strong>
+    conference_short: arXiv
+    conference: arXiv:2605.09496, 2026.
+    pdf: https://arxiv.org/pdf/2605.09496
+
+  - title: "AEGIS: No Tool Call Left Unchecked – A Pre-Execution Firewall and Audit Layer for AI Agents"
+    authors: Aojie Yuan, <strong>Zhiyuan Su</strong>, Yue Zhao
+    conference_short: arXiv
+    conference: arXiv:2603.12621, 2026.
+    pdf: https://arxiv.org/pdf/2603.12621
