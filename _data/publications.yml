@@ -6,7 +6,6 @@ main:
     conference_short: AAAI
     conference: AAAI Conference on Artificial Intelligence (AAAI), 2027.
     presentation: Oral
-    selected: false
     bibtex: |-
       @inproceedings{chen2027learning,
         title     = {Learning Acyclic Supports for Efficient Multi-Commodity Flow},
