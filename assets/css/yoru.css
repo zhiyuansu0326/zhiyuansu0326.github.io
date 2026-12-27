@@ -858,6 +858,7 @@ html.night .print img {
 .news,
 .service,
 .awards,
+.friends,
 .entries {
   margin: 0;
   padding: 0;
@@ -1168,6 +1169,32 @@ html.night .entry:focus-within .entry-thumb img {
 .awards strong {
   color: var(--ink);
   font-weight: 500;
+}
+
+.friends li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.friends li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.friends p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.friend-name {
+  font-weight: 700;
+}
+
+.friends .friend-detail {
+  color: var(--ink-soft);
 }
 
 .not-found p {
@@ -1512,7 +1539,27 @@ html.night .entry:focus-within .entry-thumb img {
     letter-spacing: 0.18em;
   }
 
+  .friends li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 
+  .friends .friend-detail {
+    font-size: 14px;
+  }
+
+
+}
+
+/* The smallest phones: tighten the four navigation links to fit one row. */
+@media (max-width: 359px) {
+  .nav {
+    gap: 12px;
+  }
+
+  .nav a {
+    letter-spacing: 0.12em;
+  }
 }
 
 /* Fade-in: each block rises softly into place once, the first time it
